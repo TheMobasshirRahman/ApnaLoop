@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-canvas: #0a0b0e;
+    --bg-surface: #111217;
+    --bg-surface-elevated: #16171e;
+    --bg-card: rgba(22, 23, 30, 0.7);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-highlight: rgba(255, 255, 255, 0.16);
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
+    --lime-accent: #a2e701;
+    --amber-accent: #ff6b00;
+    --blue-accent: #3b82f6;
+    --purple-accent: #a855f7;
+  }
+
+  body {
+    background-color: #211D19;
+    color: #EDEAE2;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(47, 109, 79, 0.35);
+    color: #ffffff;
+  }
+
+  /* Respect reduced-motion: the countdown tick and new-bid pulse are the
+     only two intentional motions in the system — both degrade to an
+     instant state change rather than an animation when requested. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Noticeboard system: a classified/"torn tab" edge for Need cards —
+     the one card grammar with no photo, so the border carries the signal. */
+  .torn-tab-border {
+    border-style: dashed;
+    border-width: 1.5px;
+  }
+
+  /* Keyboard focus must stay visible everywhere — never suppressed. */
+  .focus-ring:focus-visible {
+    outline: 2px solid #C98A2C;
+    outline-offset: 2px;
+  }
+
+  /* Sevora-Style Frosted Glassmorphism */
+  .glass-card {
+    background: rgba(18, 19, 25, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-card-hover {
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .glass-card-hover:hover {
+    background: rgba(26, 27, 36, 0.8);
+    border-color: rgba(255, 255, 255, 0.18);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6), 0 0 20px -5px rgba(162, 231, 1, 0.05);
+  }
+
+  .glass-panel {
+    background: rgba(14, 15, 20, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-pill {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-pill:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  /* Glow Effects */
+  .glow-lime {
+    box-shadow: 0 0 25px -5px rgba(162, 231, 1, 0.35);
+  }
+
+  .glow-orange {
+    box-shadow: 0 0 25px -5px rgba(255, 107, 0, 0.35);
+  }
+
+  .glow-blue {
+    box-shadow: 0 0 25px -5px rgba(59, 130, 246, 0.35);
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 25px -5px rgba(168, 85, 247, 0.35);
+  }
+
+  /* Text Gradients */
+  .gradient-text-lime {
+    background: linear-gradient(135deg, #ffffff 30%, #a2e701 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gradient-text-orange {
+    background: linear-gradient(135deg, #ffffff 30%, #ff8c38 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gradient-text-purple {
+    background: linear-gradient(135deg, #ffffff 30%, #c084fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0b0e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+}
