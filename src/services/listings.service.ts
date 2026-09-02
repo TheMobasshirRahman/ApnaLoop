@@ -22,7 +22,7 @@ export interface ListingFilterOptions {
 const LISTING_SELECT = `
   *,
   category:categories(*),
-  seller:profiles(*),
+  seller:profiles!listings_seller_id_fkey(*),
   images:listing_images(*),
   auction:auctions(*, bids(*, bidder:profiles(*)))
 `;

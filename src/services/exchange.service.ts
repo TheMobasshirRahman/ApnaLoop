@@ -5,7 +5,7 @@ import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 
 let dynamicExchangeRequests: ExchangeRequest[] = [];
 
-const EXCHANGE_SELECT = '*, listing:listings(*, images:listing_images(*)), requester:profiles(*)';
+const EXCHANGE_SELECT = '*, listing:listings!exchange_requests_listing_id_fkey(*, images:listing_images(*)), requester:profiles(*)';
 
 export const ExchangeService = {
   async getExchangeListings(userCoords?: { latitude: number; longitude: number }): Promise<Listing[]> {

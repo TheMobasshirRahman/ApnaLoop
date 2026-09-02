@@ -7,7 +7,7 @@ export const ReviewsService = {
     const supabase = createClient();
     const { data, error } = await supabase
       .from('reviews')
-      .select('*, reviewer:profiles(*)')
+      .select('*, reviewer:profiles!reviews_reviewer_id_fkey(*)')
       .eq('reviewee_id', userId)
       .order('created_at', { ascending: false });
 
@@ -48,7 +48,7 @@ export const ReviewsService = {
         rating: params.rating,
         comment: params.comment,
       })
-      .select('*, reviewer:profiles(*)')
+      .select('*, reviewer:profiles!reviews_reviewer_id_fkey(*)')
       .single();
 
     // A failure here is most often the RLS/can_review() gate rejecting an

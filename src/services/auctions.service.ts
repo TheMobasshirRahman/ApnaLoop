@@ -18,7 +18,7 @@ export const AuctionsService = {
       const { data, error } = await supabase
         .from('auctions')
         .select(
-          '*, bids(*, bidder:profiles(*)), listing:listings(*, category:categories(*), seller:profiles(*), images:listing_images(*))'
+          '*, bids(*, bidder:profiles(*)), listing:listings(*, category:categories(*), seller:profiles!listings_seller_id_fkey(*), images:listing_images(*))'
         )
         .or(`id.eq.${auctionId},listing_id.eq.${auctionId}`)
         .order('created_at', { foreignTable: 'bids', ascending: false })
